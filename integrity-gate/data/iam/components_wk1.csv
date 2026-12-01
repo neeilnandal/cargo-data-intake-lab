@@ -1,0 +1,11 @@
+component_id,product,version,owner,steward_team,last_review,alternative_available
+SYNC-01,Entra Connect Sync,2.6.92.0,idp-squad,IDP,2026-10-15,no
+SYNC-02,Entra Connect Sync,2.5.190.0,idp-squad,IDP,2026-03-01,no
+SYNC-03,Entra Connect Sync,2.6.92.0,idp-squad,IDP,2026-05-25,no
+ROLES-01,Active Roles,8.1.5,,IDP,2026-09-01,no
+ROLES-02,Active Roles,8.6.0,idp-squad,IDP,2026-11-12,no
+ROLES-03,Active Roles,8.5.0,idp-squad,IDP,2026-08-30,no
+MFA-01,RSA Authentication Manager,8.7.2,auth-squad,IDP,2026-06-30,yes
+MFA-02,RSA Authentication Manager,8.8.0,auth-squad,IDP,2026-10-01,yes
+LDAP-01,Legacy LDAP proxy,3.1.0,,IDP,2024-02-01,yes
+PAG-01,Privileged access gateway,5.2.1,pam-squad,Privileged Access,2026-09-20,no
