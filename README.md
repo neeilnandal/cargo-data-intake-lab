@@ -2,7 +2,7 @@
 
 A lightweight, tested Python data-engineering demonstrator for multi-client data ingestion, standardisation, validation and exception handling.
 
-IntegrityGate (integrity-gate/): extends this pipeline into reason-coded exception registers for bank client data, reconciliations and project finance facilities.
+IntegrityGate (integrity-gate/): extends this pipeline into reason-coded exception registers for bank client data, reconciliations, project finance facilities and, new, the lifecycle of identity (IAM) components, with a PowerShell collector and weekly CI.
 
 ## 1. Problem
 

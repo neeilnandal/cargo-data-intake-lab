@@ -1,0 +1,4 @@
+product,min_version,deadline,source
+Entra Connect Sync,2.6.84.0,2027-04-07,https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history
+Active Roles,8.2.0,2025-07-01,https://support.oneidentity.com/product-notification/noti-00001673
+RSA Authentication Manager,8.8.0,2027-01-31,VERIFY exact day: 8.7 SP2 primary support ends Jan 2027 (RSA community)

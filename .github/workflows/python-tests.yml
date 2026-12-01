@@ -1,14 +1,15 @@
-
-name: Python Tests
+name: Tests
 
 on:
   push:
   pull_request:
+  schedule:
+    # Weekly IAM lifecycle run, Mondays 06:17 UTC: the register shows what is new, open or resolved
+    - cron: "17 6 * * 1"
 
 jobs:
-  test:
+  cargo-pipeline:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,3 +29,54 @@ jobs:
       - name: Run unit tests
         run: |
           python -m unittest discover -s tests -p "test_*.py" -v
+
+  integrity-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrity-gate
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests (all rule packs, including iam_lifecycle)
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Run the IAM lifecycle check
+        run: python run_iam_demo.py
+
+      - name: Keep this run's IAM register
+        uses: actions/upload-artifact@v4
+        with:
+          name: iam-lifecycle-register
+          path: integrity-gate/outputs/iam/
+
+  iam-collector:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: integrity-gate
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Pester and PSScriptAnalyzer
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+
+      - name: Lint the collector
+        run: Invoke-ScriptAnalyzer -Path ./collector -Recurse -Severity Warning,Error -EnableExit
+
+      - name: Test the collector
+        run: Invoke-Pester ./collector/tests -CI -Output Detailed

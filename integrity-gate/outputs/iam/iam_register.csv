@@ -1,0 +1,11 @@
+pack,record_id,rule_code,reason,severity,owner,first_seen,as_of,age_days,status
+iam_lifecycle,SYNC-03,IAM05,Lifecycle review older than 180 days or missing,Medium,idp-squad,2026-11-27,2026-11-27,0,NEW
+iam_lifecycle,LDAP-01,IAM01,Component has no named owner,High,UNASSIGNED,2026-11-20,2026-11-27,7,OPEN
+iam_lifecycle,ROLES-01,IAM02,Version below vendor minimum and the support deadline has passed,High,idp-squad,2026-11-20,2026-11-27,7,OPEN
+iam_lifecycle,MFA-01,IAM03,Version below vendor minimum; support deadline within 120 days,Medium,auth-squad,2026-11-20,2026-11-27,7,OPEN
+iam_lifecycle,LDAP-01,IAM04,"Product not in the vendor support table, so its lifecycle is unknown",Medium,UNASSIGNED,2026-11-20,2026-11-27,7,OPEN
+iam_lifecycle,PAG-01,IAM04,"Product not in the vendor support table, so its lifecycle is unknown",Medium,pam-squad,2026-11-20,2026-11-27,7,OPEN
+iam_lifecycle,LDAP-01,IAM05,Lifecycle review older than 180 days or missing,Medium,UNASSIGNED,2026-11-20,2026-11-27,7,OPEN
+iam_lifecycle,LDAP-01,IAM06,No sign-ins in the last 90 days (possible orphan),Medium,UNASSIGNED,2026-11-20,2026-11-27,7,OPEN
+iam_lifecycle,ROLES-01,IAM01,Component has no named owner,High,UNASSIGNED,2026-11-20,2026-11-27,7,RESOLVED
+iam_lifecycle,SYNC-02,IAM05,Lifecycle review older than 180 days or missing,Medium,idp-squad,2026-11-20,2026-11-27,7,RESOLVED
